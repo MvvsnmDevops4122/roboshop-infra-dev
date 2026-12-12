@@ -25,7 +25,7 @@ resource "terraform_data" "bootstrap" {
     type     = "ssh"                              # Connection type
     user     = "ec2-user"                         # EC2 login username
     password = "DevOps321"                        # SSH password
-    host     = aws_instance.mongodb_instance.public_ip # EC2 public IP
+    host     = aws_instance.mongodb_instance.private_ip # EC2 public IP
   }
 
   # Copy the local bootstrap script to the remote EC2 instance
@@ -41,4 +41,5 @@ resource "terraform_data" "bootstrap" {
       "sudo sh /tmp/bootstrap.sh"   # Execute the bootstrap script
     ]
   }
+  
 }
