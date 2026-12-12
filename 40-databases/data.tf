@@ -1,0 +1,26 @@
+# Retrieve the most recent Amazon Machine Image (AMI) ID for the specified owner and filters.
+
+data "aws_ami" "ami" {
+  most_recent      = true
+  owners           = ["973714476881"]
+
+  filter {
+    name   = "name"
+    values = ["Redhat-9-DevOps-Practice"]
+  }
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
+# Retrieve mongodb security group ID from AWS Systems Manager Parameter Store (SSM) based on the project and environment variables.
+data "aws_ssm_parameter" "mongodb_sg_id" {
+  name = "/${var.project}/${var.environment}/mongodb_sg_id"
+}
+
+
+data "aws_ssm_parameter" "database_subnet_ids" {
+  name = "/${var.project}/${var.environment}/database_subnet_ids"
+}
+
