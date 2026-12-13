@@ -33,7 +33,7 @@ resource "aws_iam_role" "mysql_role" {
 
 # IAM Policy containing permissions for MySQL
 resource "aws_iam_policy" "mysql_policy" {
-  name        = "${var.project}-${var.environment}-mongodb"
+  name        = "${var.project}-${var.environment}-mysql"
   description = "IAM policy for MySQL role"
 
   # Read the policy template and replace dynamic values.
@@ -47,7 +47,7 @@ resource "aws_iam_policy" "mysql_policy" {
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.environment}-mongodb"
+      Name = "${var.project}-${var.environment}-mysql"
     }
   )
 }
