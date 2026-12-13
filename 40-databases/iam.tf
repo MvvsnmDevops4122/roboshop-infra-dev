@@ -37,7 +37,7 @@ resource "aws_iam_policy" "mysql_policy" {
   description = "IAM policy for MySQL role"
 
   # Read the policy template and replace dynamic values.
-  policy = templatefile("${path.module}/my-sql-policy.json", {
+  policy = templatefile("${path.module}/my-sql-policy.json.tftpl", {
     account_id  = local.account_id
     project     = var.project
     environment = var.environment
