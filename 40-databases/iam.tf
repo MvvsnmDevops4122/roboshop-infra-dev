@@ -54,7 +54,7 @@ resource "aws_iam_policy" "mysql_policy" {
 
 
 # Attach the IAM Policy to the IAM Role.
-resource "aws_iam_role_policy_attachment" "test-attach" {
+resource "aws_iam_role_policy_attachment" "mysql_policy-attach" {
   role       = aws_iam_role.mysql_role.name
   policy_arn = aws_iam_policy.mysql_policy.arn
 }
@@ -123,7 +123,7 @@ resource "aws_iam_policy" "rabbitmq_policy" {
 
 
 # Attach the IAM Policy to the IAM Role.
-resource "aws_iam_role_policy_attachment" "test-attach" {
+resource "aws_iam_role_policy_attachment" "rabbitmq_policy-attach" {
   role       = aws_iam_role.rabbitmq_role.name
   policy_arn = aws_iam_policy.rabbitmq_policy.arn
 }
