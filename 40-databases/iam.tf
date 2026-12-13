@@ -3,8 +3,7 @@
 resource "aws_iam_role" "mysql_role" {
   name = "${var.project}-${var.environment}-mysql_role"
 
-  # Define who can assume this IAM Role.
-  # Allows EC2 instances to assume this role.
+  # Allow EC2 instances to assume this IAM Role.
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
 
@@ -21,17 +20,16 @@ resource "aws_iam_role" "mysql_role" {
     ]
   })
 
-  # Merge common tags with the resource-specific Name tag.
+  # Apply common tags and a resource-specific Name tag.
   tags = merge(
     local.common_tags,
     {
-      Name = "${var.project}-${var.environment}-mongodb"
+      Name = "${var.project}-${var.environment}-mysql"
     }
   )
 }
 
-
-# IAM Policy containing permissions for MySQL
+# IAM Policy containing permissions for MySQL.
 resource "aws_iam_policy" "mysql_policy" {
   name        = "${var.project}-${var.environment}-mysql"
   description = "IAM policy for MySQL role"
@@ -52,13 +50,11 @@ resource "aws_iam_policy" "mysql_policy" {
   )
 }
 
-
 # Attach the IAM Policy to the IAM Role.
 resource "aws_iam_role_policy_attachment" "mysql_policy-attach" {
   role       = aws_iam_role.mysql_role.name
   policy_arn = aws_iam_policy.mysql_policy.arn
 }
-
 
 # Create an Instance Profile to attach the IAM Role to EC2.
 resource "aws_iam_instance_profile" "mysql_profile" {
@@ -67,13 +63,11 @@ resource "aws_iam_instance_profile" "mysql_profile" {
 }
 
 
-
-# IAM Role for Rabbitmq EC2 Instance
+# IAM Role for RabbitMQ EC2 Instance.
 resource "aws_iam_role" "rabbitmq_role" {
   name = "${var.project}-${var.environment}-rabbitmq_role"
 
-  # Define who can assume this IAM Role.
-  # Allows EC2 instances to assume this role.
+  # Allow EC2 instances to assume this IAM Role.
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
 
@@ -90,7 +84,7 @@ resource "aws_iam_role" "rabbitmq_role" {
     ]
   })
 
-  # Merge common tags with the resource-specific Name tag.
+  # Apply common tags and a resource-specific Name tag.
   tags = merge(
     local.common_tags,
     {
@@ -99,11 +93,10 @@ resource "aws_iam_role" "rabbitmq_role" {
   )
 }
 
-
-# IAM Policy containing permissions for rabbitmq
+# IAM Policy containing permissions for RabbitMQ.
 resource "aws_iam_policy" "rabbitmq_policy" {
   name        = "${var.project}-${var.environment}-rabbitmq"
-  description = "IAM policy for rabbitmq role"
+  description = "IAM policy for RabbitMQ role"
 
   # Read the policy template and replace dynamic values.
   policy = templatefile("${path.module}/rabbitmq-policy.json.tftpl", {
@@ -121,13 +114,11 @@ resource "aws_iam_policy" "rabbitmq_policy" {
   )
 }
 
-
 # Attach the IAM Policy to the IAM Role.
 resource "aws_iam_role_policy_attachment" "rabbitmq_policy-attach" {
   role       = aws_iam_role.rabbitmq_role.name
   policy_arn = aws_iam_policy.rabbitmq_policy.arn
 }
-
 
 # Create an Instance Profile to attach the IAM Role to EC2.
 resource "aws_iam_instance_profile" "rabbitmq_profile" {
