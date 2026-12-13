@@ -167,7 +167,7 @@ resource "aws_instance" "rabbitmq_instance" {
 
 
 # # Runs provisioners when the MongoDB EC2 instance changes
-resource "terraform_data" "mysql" {
+resource "terraform_data" "rabbitmq" {
 
   # Replaces terraform_data when the MongoDB EC2 instance ID changes
   triggers_replace = [
