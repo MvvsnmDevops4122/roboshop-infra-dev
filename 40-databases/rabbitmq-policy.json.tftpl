@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Statement1",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DescribeParameters",
+        "ssm:GetParameters"
+      ],
+      "Resource": [
+        "arn:aws:ssm:us-east-1:${account_id}:parameter/${project}/${environment}/rabbitmq_user",
+        "arn:aws:ssm:us-east-1:${account_id}:parameter/${project}/${environment}/rabbitmq_password"
+      ]
+    }
+  ]
+}
