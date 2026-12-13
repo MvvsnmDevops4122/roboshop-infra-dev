@@ -1,22 +1,27 @@
+
+# IAM Role for MySQL EC2 Instance
 resource "aws_iam_role" "mysql_role" {
   name = "${var.project}-${var.environment}-mysql_role"
 
-  # Terraform's "jsonencode" function converts a
-  # Terraform expression result to valid JSON syntax.
+  # Define who can assume this IAM Role.
+  # Allows EC2 instances to assume this role.
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
+
     Statement = [
       {
-        Action = "sts:AssumeRole"
-        Effect = "Allow"
         Sid    = ""
+        Effect = "Allow"
+        Action = "sts:AssumeRole"
+
         Principal = {
-          Service = "ec2.amazonaws.com" # Allows the EC2 service to assume(use) this IAM Role.
+          Service = "ec2.amazonaws.com"
         }
-      },
+      }
     ]
   })
 
+  # Merge common tags with the resource-specific Name tag.
   tags = merge(
     local.common_tags,
     {
@@ -26,17 +31,19 @@ resource "aws_iam_role" "mysql_role" {
 }
 
 
+# IAM Policy containing permissions for MySQL
 resource "aws_iam_policy" "mysql_policy" {
   name        = "${var.project}-${var.environment}-mongodb"
-  description = "IAM policy for mysql role"
+  description = "IAM policy for MySQL role"
 
-  # Terraform's "jsonencode" function converts a
-  # Terraform expression result to valid JSON syntax.
-  policy = templatefile("${path.module}/my-sql-policy.json" , {
+  # Read the policy template and replace dynamic values.
+  policy = templatefile("${path.module}/my-sql-policy.json", {
     account_id  = local.account_id
-    project = "${var.project}"
-    environment = "${var.environment}"
+    project     = var.project
+    environment = var.environment
   })
+
+  # Apply common tags and a resource-specific Name tag.
   tags = merge(
     local.common_tags,
     {
@@ -45,12 +52,16 @@ resource "aws_iam_policy" "mysql_policy" {
   )
 }
 
+
+# Attach the IAM Policy to the IAM Role.
 resource "aws_iam_role_policy_attachment" "test-attach" {
-  role       = aws_iam_role.mysql_role
-  policy_arn = aws_iam_policy.mysql_policy
+  role       = aws_iam_role.mysql_role.name
+  policy_arn = aws_iam_policy.mysql_policy.arn
 }
 
+
+# Create an Instance Profile to attach the IAM Role to EC2.
 resource "aws_iam_instance_profile" "my_profile" {
-  name = "${var.project}-${var.environment}-mongodb"
-  role = aws_iam_role.mysql_role
+  name = "${var.project}-${var.environment}-mysql"
+  role = aws_iam_role.mysql_role.name
 }
