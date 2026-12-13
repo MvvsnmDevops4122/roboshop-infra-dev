@@ -127,7 +127,7 @@ resource "terraform_data" "mysql" {
     type     = "ssh"                              # Connection type
     user     = "ec2-user"                         # EC2 login username
     password = "DevOps321"                        # SSH password
-    host     = aws_instance.mysql_instance # EC2 public IP
+    host     = aws_instance.mysql_instance.private_ip # EC2 public IP
   }
 
   # Copy the local bootstrap script to the remote EC2 instance
