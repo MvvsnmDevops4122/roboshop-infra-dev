@@ -16,4 +16,4 @@ cd roboshop-ansible-v3
 git pull
 
 # Execute the Ansible playbook for MongoDB
-ansible-playbook -e component=mongodb main.yaml
+ansible-playbook -e component=mongod -e env=dev main.yaml
