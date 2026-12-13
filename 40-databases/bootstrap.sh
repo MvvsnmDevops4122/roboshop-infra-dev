@@ -1,5 +1,8 @@
 #!/bin/bash
 
+component=$1
+environment=$2
+
 # Install Ansible
 dnf install ansible -y
 
@@ -16,4 +19,4 @@ cd roboshop-ansible-v3
 git pull
 
 # Execute the Ansible playbook for MongoDB
-ansible-playbook -e component=mongod -e env=dev main.yaml
+ansible-playbook -e component=$component -e env=$environment main.yaml
