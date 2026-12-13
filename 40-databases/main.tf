@@ -102,7 +102,7 @@ resource "aws_instance" "mysql_instance" {
   # Configure network settings
   subnet_id              = local.database_subnet_ids
   vpc_security_group_ids = [local.mysql_sg_id]
- 
+  iam_instance_profile = aws_iam_instance_profile.my_profile.name
   # Apply common tags to the EC2 instance
   tags = merge(
     local.common_tags,
