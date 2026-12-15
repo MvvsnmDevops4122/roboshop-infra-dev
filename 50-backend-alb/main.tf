@@ -38,8 +38,8 @@ resource "aws_lb_listener" "http_listener" {
 
 
 
-
 # Create Wildcard DNS Record for Backend ALB
+
 resource "aws_route53_record" "www" {
   zone_id = var.zone_id # Hosted Zone ID
   name    = "*.backend-alb-${var.environment}.${var.domain_name}" # Wildcard DNS name
