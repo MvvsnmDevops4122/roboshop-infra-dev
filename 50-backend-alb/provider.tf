@@ -12,7 +12,7 @@ terraform {
   # S3 backend configuration for remote state storage
   backend "s3" {
     bucket       = "bucket-remote-state-dev" # S3 bucket name
-    key          = "database.tfstate"     # State file location in S3
+    key          = "backend-alb.tfstate"     # State file location in S3
     region       = "us-east-1"                     # S3 bucket region
     use_lockfile = true                            # Enables state locking
   }
