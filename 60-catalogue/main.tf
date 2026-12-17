@@ -244,8 +244,6 @@ resource "aws_autoscaling_policy" "catalogue" {
 
     target_value = 75.0 # Maintain average CPU utilization around 75%
   }
-
-  cooldown = 120 # Wait 120 seconds before another scaling activity
 }
 
 
