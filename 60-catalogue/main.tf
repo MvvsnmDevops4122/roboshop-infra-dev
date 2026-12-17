@@ -279,3 +279,26 @@ resource "aws_lb_listener_rule" "catalogue" {
   }
 }
 
+
+# --------------------------------------------------------
+# Delete Stopped Catalogue EC2 Instance
+# --------------------------------------------------------
+
+resource "terraform_data" "catalogue-delete" {
+
+  # Re-run when the Catalogue EC2 instance ID changes
+  triggers_replace = [
+    aws_instance.catalogue_instance.id
+  ]
+
+  # Wait until the Auto Scaling Policy is created
+  depends_on = [aws_autoscaling_policy.catalogue]
+
+  # --------------------------------------------------------
+  # Terminate Catalogue EC2 Instance
+  # --------------------------------------------------------
+
+  provisioner "local-exec" {
+    command = "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue_instance.id}"
+  }
+}

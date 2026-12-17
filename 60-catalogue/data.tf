@@ -1,38 +1,52 @@
 
-
-# Retrieve the latest Amazon Machine Image (AMI) matching the specified owner and filters.
+# --------------------------------------------------------
+# Retrieve Latest Amazon Machine Image (AMI)
+# --------------------------------------------------------
 
 data "aws_ami" "ami" {
-  most_recent = true
-  owners      = ["973714476881"]
+  most_recent = true                # Select the latest matching AMI
+  owners      = ["973714476881"]    # AMI owner account ID
 
-  # Filter AMI by name.
+  # Filter AMI by name
   filter {
     name   = "name"
     values = ["Redhat-9-DevOps-Practice"]
   }
 
-  # Select HVM virtualization type.
+  # Select HVM virtualization type
   filter {
     name   = "virtualization-type"
     values = ["hvm"]
   }
 }
-# Retrieve catalogue Security Group ID from SSM Parameter Store.
+
+# --------------------------------------------------------
+# Retrieve Catalogue Security Group ID from SSM
+# --------------------------------------------------------
 
 data "aws_ssm_parameter" "catalogue_sg_id" {
   name = "/${var.project}/${var.environment}/catalogue_sg_id"
 }
 
-# Retrieve private subnet IDs from SSM Parameter Store.
+# --------------------------------------------------------
+# Retrieve Private Subnet IDs from SSM
+# --------------------------------------------------------
 
 data "aws_ssm_parameter" "private_subnet_ids" {
   name = "/${var.project}/${var.environment}/private_subnet_ids"
 }
 
+# --------------------------------------------------------
+# Retrieve VPC ID from SSM
+# --------------------------------------------------------
+
 data "aws_ssm_parameter" "vpc_id" {
   name = "/${var.project}/${var.environment}/vpc_id"
 }
+
+# --------------------------------------------------------
+# Retrieve Backend ALB Listener ARN from SSM
+# --------------------------------------------------------
 
 data "aws_ssm_parameter" "backend_alb_listener_arn" {
   name = "/${var.project}/${var.environment}/backend_alb_listener_arn"
