@@ -7,7 +7,7 @@ resource "aws_instance" "catalogue_instance" {
   ami           = local.ami_id      # AMI ID
   instance_type = "t3.micro"        # EC2 instance type
 
-  subnet_id              = local.private_subnet_ids # Private subnet ID
+  subnet_id              = local.private_subnet_id # Private subnet ID
   vpc_security_group_ids = [local.catalogue_sg_id]  # Attach Catalogue Security Group
 
   # Assign common tags and instance name
