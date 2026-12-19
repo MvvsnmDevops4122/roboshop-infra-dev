@@ -23,6 +23,10 @@ variable "domain_name" {
 
 variable "components" {
   default = {
+    frontend = {
+       rule_prority = 10
+       app_version = "v4"
+    }
     user = {
        rule_prority = 20
        app_version = "v4"
