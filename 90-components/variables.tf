@@ -1,25 +1,45 @@
 
-# Project name
+
+# --------------------------------------------------------
+# Project Name
+# --------------------------------------------------------
+
 variable "project" {
-  default = "roboshop"
+  default = "roboshop" # Name of the project
 }
 
-# Environment name (dev, uat, prod)
+
+# --------------------------------------------------------
+# Environment Name
+# --------------------------------------------------------
+
 variable "environment" {
-  default = "dev"
+  default = "dev" # Deployment environment (dev, uat, prod)
 }
 
+
+# --------------------------------------------------------
 # Route 53 Hosted Zone ID
+# --------------------------------------------------------
+
 variable "zone_id" {
-  default = "Z076746614D87GD4SF3TG"
+  default = "Z076746614D87GD4SF3TG" # Route 53 Hosted Zone ID
 }
 
-# Domain name used for DNS records
+
+# --------------------------------------------------------
+# Domain Name
+# --------------------------------------------------------
+
 variable "domain_name" {
-  default = "mvvsnm.online"
+  default = "mvvsnm.online" # Domain name used for DNS records
 }
 
 
+
+# --------------------------------------------------------
+# Application Components Configuration
+# --------------------------------------------------------
 
 variable "components" {
   default = {
@@ -35,6 +55,16 @@ variable "components" {
 
     cart = {
       rule_priority = 30
+      app_version   = "v4"
+    }
+
+    shipping = {
+      rule_priority = 40
+      app_version   = "v4"
+    }
+
+    payment = {
+      rule_priority = 50
       app_version   = "v4"
     }
   }

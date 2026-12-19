@@ -1,9 +1,21 @@
+
+# --------------------------------------------------------
+# Create Application Components Using Reusable Module
+# --------------------------------------------------------
+
 module "component" {
-    for_each = var.components
-    source = "../../terraform-roboshop-component"
-    project = var.project
-    environment = var.environment
-    component = each.key
-    app_version = each.value.app_version
-    rule_priority = each.value.rule_priority
+  # Create a separate module instance for each component
+  for_each = var.components
+
+  # Path to the reusable Terraform component module
+  source = "../../terraform-roboshop-component"
+
+  # Pass project and environment details
+  project     = var.project
+  environment = var.environment
+
+  # Pass component-specific details
+  component     = each.key
+  app_version   = each.value.app_version
+  rule_priority = each.value.rule_priority
 }
