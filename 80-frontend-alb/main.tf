@@ -45,7 +45,7 @@ resource "aws_lb_listener" "https_listener" {
 
 resource "aws_route53_record" "frontend_alb_r53_record" {
   zone_id = var.zone_id # Hosted Zone ID
-  name    = "${var.project}-${var.environment}.${var.domain_name}"  #roboshop-dev-mvvsnm.online
+  name    = "${var.project}-${var.environment}.${var.domain_name}"  #roboshop-dev.mvvsnm.online
   type    = "A" 
   
 

@@ -8,7 +8,8 @@ module "component" {
   for_each = var.components
 
   # Path to the reusable Terraform component module
-  source = "../../terraform-roboshop-component"
+  # source = "../../terraform-roboshop-component"
+  source = "git::https://github.com/MvvsnmDevops4122/terraform-roboshop-component.git?ref=main"
 
   # Pass project and environment details
   project     = var.project

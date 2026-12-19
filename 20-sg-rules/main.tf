@@ -273,6 +273,74 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
   # to check whether the Backend API is working.
 }
 
+# Backend ALB accepting connections from Catalogue on port 80
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_catalogue" {
+  security_group_id            = local.backend_alb_sg_id # Destination Security Group
+  referenced_security_group_id = local.catalogue_sg_id   # Source Security Group
+
+  from_port   = 80
+  to_port     = 80
+  ip_protocol = "tcp"
+
+  # Allow Catalogue to access Backend ALB on port 80
+  # to communicate with other backend services.
+}
+
+
+# Backend ALB accepting connections from User on port 80
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_user" {
+  security_group_id            = local.backend_alb_sg_id # Destination Security Group
+  referenced_security_group_id = local.user_sg_id       # Source Security Group
+
+  from_port   = 80
+  to_port     = 80
+  ip_protocol = "tcp"
+
+  # Allow User to access Backend ALB on port 80
+  # to communicate with other backend services.
+}
+
+
+# Backend ALB accepting connections from Cart on port 80
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_cart" {
+  security_group_id            = local.backend_alb_sg_id # Destination Security Group
+  referenced_security_group_id = local.cart_sg_id       # Source Security Group
+
+  from_port   = 80
+  to_port     = 80
+  ip_protocol = "tcp"
+
+  # Allow Cart to access Backend ALB on port 80
+  # to communicate with other backend services.
+}
+
+# Backend ALB accepting connections from Shipping on port 80
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_shipping" {
+  security_group_id            = local.backend_alb_sg_id # Destination Security Group
+  referenced_security_group_id = local.shipping_sg_id   # Source Security Group
+
+  from_port   = 80
+  to_port     = 80
+  ip_protocol = "tcp"
+
+  # Allow Shipping to access Backend ALB on port 80
+  # to communicate with other backend services.
+}
+
+
+# Backend ALB accepting connections from Payment on port 80
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_payment" {
+  security_group_id            = local.backend_alb_sg_id # Destination Security Group
+  referenced_security_group_id = local.payment_sg_id    # Source Security Group
+
+  from_port   = 80
+  to_port     = 80
+  ip_protocol = "tcp"
+
+  # Allow Payment to access Backend ALB on port 80
+  # to communicate with other backend services.
+}
+
 # Backend ALB accepting connections from Bastion on port 80
 resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
   security_group_id            = local.backend_alb_sg_id # Destination Security Group
