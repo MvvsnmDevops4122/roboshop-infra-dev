@@ -57,7 +57,7 @@ resource "aws_instance" "redis_instance" {
 
   # Configure network settings
   subnet_id              = local.database_subnet_ids
-  vpc_security_group_ids = [local.mongodb_sg_id]
+  vpc_security_group_ids = [local.redis_sg_id]
 
   # Apply common tags and Redis instance name
   tags = merge(
