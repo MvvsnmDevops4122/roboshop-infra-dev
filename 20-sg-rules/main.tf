@@ -430,13 +430,54 @@ resource "aws_vpc_security_group_ingress_rule" "bastion_mylaptop" {
 
   # Use the public IP address of your laptop as the source for SSH access to the bastion host.
   cidr_ipv4   = "${chomp(data.http.my_ip.response_body)}/32" # source, from where the traffic is coming
+   #referenced_security_group_id = local.vpn_sg_id 
   from_port   = 22
   ip_protocol = "tcp"
   to_port     = 22
  
 }
 
+# VPN Security Group Rules
 
+# Allow VPN traffic on TCP port 1194
+resource "aws_vpc_security_group_ingress_rule" "vpn_1194" {
+  security_group_id = local.vpn_sg_id # Destination security group
+
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 1194
+  ip_protocol = "tcp"
+  to_port     = 1194
+}
+
+# Allow access to the OpenVPN web interface on port 943
+resource "aws_vpc_security_group_ingress_rule" "vpn_943" {
+  security_group_id = local.vpn_sg_id # Destination security group
+
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 943
+  ip_protocol = "tcp"
+  to_port     = 943
+}
+
+# Allow HTTPS traffic on port 443
+resource "aws_vpc_security_group_ingress_rule" "vpn_443" {
+  security_group_id = local.vpn_sg_id # Destination security group
+
+  cidr_ipv4   = "0.0.0.0/0"
+  from_port   = 443
+  ip_protocol = "tcp"
+  to_port     = 443
+}
+
+# Allow SSH access only from the current public IP address
+resource "aws_vpc_security_group_ingress_rule" "vpn_ssh" {
+  security_group_id = local.vpn_sg_id # Destination security group
+
+  cidr_ipv4   = "${chomp(data.http.my_ipv4.response_body)}/32"
+  from_port   = 22
+  ip_protocol = "tcp"
+  to_port     = 22
+}
 
 
 
