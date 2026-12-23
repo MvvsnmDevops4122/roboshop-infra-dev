@@ -61,6 +61,6 @@ data "aws_ssm_parameter" "vpn_sg_id" {
 # Retrieve the public IP address of the current machine
 
 data "http" "my_ip" {
-  url = "https://icanhazip.com"
+  url = "https://ipv4.icanhazip.com"
 }
 
