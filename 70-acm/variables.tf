@@ -19,7 +19,3 @@ variable "domain_name" {
   default = "mvvsnm.online"
 }
 
-# Application version
-variable "app_version" {
-  default = "v4"
-}
